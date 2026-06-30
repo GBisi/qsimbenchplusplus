@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mqt-campaign-runner"
+version = "0.1.0"
+description = "Campaign runner for MQT Bench circuits on Qiskit fake backends and Aer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "MQT Campaign Runner Contributors"}]
+dependencies = [
+  "mqt.bench",
+  "qiskit",
+  "qiskit-aer",
+  "qiskit-ibm-runtime",
+  "duckdb",
+  "pyarrow",
+  "pandas",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+mqt-campaign = "mqt_campaign.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
