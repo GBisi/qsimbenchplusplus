@@ -1,4 +1,13 @@
 PYTHON ?= python3
+UV ?= uv
+HAS_UV := $(shell command -v $(UV) 2>/dev/null)
+ifneq ($(HAS_UV),)
+RUN ?= $(UV) run
+RUN_DEV ?= $(UV) run --extra dev
+else
+RUN ?=
+RUN_DEV ?=
+endif
 PIP ?= $(PYTHON) -m pip
 CAMPAIGN_ID ?= quickstart
 OUTPUT_DIR ?= campaigns/$(CAMPAIGN_ID)
@@ -50,29 +59,29 @@ install-dev:
 	$(PIP) install -e ".[dev]"
 
 test:
-	$(PYTHON) -m pytest
+	$(RUN_DEV) $(PYTHON) -m pytest
 
 lint:
-	$(PYTHON) -m ruff check src tests
+	$(RUN_DEV) $(PYTHON) -m ruff check src tests
 
 format:
-	$(PYTHON) -m ruff check --fix src tests
+	$(RUN_DEV) $(PYTHON) -m ruff check --fix src tests
 
 defaults:
-	$(PYTHON) -m mqt_campaign.cli --print-defaults
+	$(RUN) $(PYTHON) -m mqt_campaign.cli --print-defaults
 
 dry-run:
-	$(PYTHON) -m mqt_campaign.cli $(BASE_ARGS) --dry-run
+	$(RUN) $(PYTHON) -m mqt_campaign.cli $(BASE_ARGS) --dry-run
 
 campaign:
-	$(PYTHON) -m mqt_campaign.cli $(BASE_ARGS)
+	$(RUN) $(PYTHON) -m mqt_campaign.cli $(BASE_ARGS)
 
 pilot:
-	$(PYTHON) -m mqt_campaign.cli --campaign-id pilot --output-dir campaigns/pilot --algorithms dj,qft --sizes 4,5 --backends aer_simulator --seeds 0 --shots 100 --workers 2
+	$(RUN) $(PYTHON) -m mqt_campaign.cli --campaign-id pilot --output-dir campaigns/pilot --algorithms dj,qft --sizes 4,5 --backends aer_simulator --seeds 0 --shots 100 --workers 2
 
 quickstart:
-	$(PYTHON) -m mqt_campaign.cli --campaign-id quickstart_dry --output-dir campaigns/quickstart_dry --algorithms dj --sizes 4 --backends aer_simulator --seeds 0 --shots 10 --dry-run
-	$(PYTHON) -m mqt_campaign.cli --campaign-id quickstart_run --output-dir campaigns/quickstart_run --algorithms dj --sizes 4 --backends aer_simulator --seeds 0 --shots 10 --workers 1
+	$(RUN) $(PYTHON) -m mqt_campaign.cli --campaign-id quickstart_dry --output-dir campaigns/quickstart_dry --algorithms dj --sizes 4 --backends aer_simulator --seeds 0 --shots 10 --dry-run
+	$(RUN) $(PYTHON) -m mqt_campaign.cli --campaign-id quickstart_run --output-dir campaigns/quickstart_run --algorithms dj --sizes 4 --backends aer_simulator --seeds 0 --shots 10 --workers 1
 
 clean:
 	rm -rf campaigns .pytest_cache .ruff_cache build dist *.egg-info src/*.egg-info

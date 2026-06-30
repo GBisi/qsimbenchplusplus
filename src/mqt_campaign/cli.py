@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .campaign import execute_campaign, print_json
@@ -20,7 +20,7 @@ from .defaults import (
 
 
 def default_campaign_id() -> str:
-    return "mqtbench_" + datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
+    return "mqtbench_" + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
 
 class JsonArgumentParser(argparse.ArgumentParser):
