@@ -1,4 +1,4 @@
-PYTHON ?= python
+PYTHON ?= python3
 PIP ?= $(PYTHON) -m pip
 CAMPAIGN_ID ?= quickstart
 OUTPUT_DIR ?= campaigns/$(CAMPAIGN_ID)
