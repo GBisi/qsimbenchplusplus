@@ -12,7 +12,7 @@ The launcher:
 - uses `--no-store-shot-outcomes`, with the runner patched so Aer no longer collects per-shot memory in that mode
 - performs tests, a dry-run, 14-qubit ideal/noisy smoke tests, and a representative pilot before production
 - resumes already completed production run IDs
-- pushes compact progress commits to a dedicated branch
+- pushes progress plus incremental compressed campaign-data archives to a dedicated branch\n- uses XZ/LZMA2 preset 9 + EXTREME and splits archives below GitHub's per-file limit\n- includes SHA-256 checksums and a verified restore tool
 
 The production grid is 8 algorithms x 11 sizes x 9 backends x 5 seeds = 3,960 runs, at 100,000 shots per run.
 
@@ -56,6 +56,8 @@ QSIM_STATUS_INTERVAL=900
 QSIM_MIN_FREE_GIB=100
 QSIM_NICE_LEVEL=10
 QSIM_FLUSH_EVERY=10
+QSIM_ARCHIVE_CHUNK_MIB=45
+QSIM_ARCHIVE_XZ_PRESET=9
 QSIM_CAMPAIGN_ID=mqt_4_14_cpu
 ```
 
@@ -91,30 +93,56 @@ Before production it runs:
 5. a representative 4,8,12,14 pilot across all nine backends
 6. the full resumable production campaign
 
-## GitHub progress commits
+## GitHub progress and compressed campaign archive
 
-While production runs, `scripts/push_campaign_status.py` polls the completion markers and writes only:
-
-```text
-campaign_status/<campaign-id>.json
-campaign_status/<campaign-id>.md
-```
-
-to:
+While production runs, `scripts/push_campaign_status.py` writes status plus immutable incremental archives to:
 
 ```text
 campaign-progress/<campaign-id>
 ```
 
-A commit is made only when progress changes. Example:
+The branch contains:
 
 ```text
-campaign progress: mqt_4_14_cpu 1040/3960 (26.3%), 1038 ok, 2 failed
+campaign_status/<campaign-id>.json
+campaign_status/<campaign-id>.md
+campaign_archive/<campaign-id>/index.json
+campaign_archive/<campaign-id>/bundles/bundle-XXXXXX.tar.xz.part-XXXX
 ```
 
-Raw QASM, Parquet, count tables, and other large artifacts are not pushed.
+Only files that are new or changed since the previous successful archive index are compressed again. Existing bundles are immutable, so Git history does not repeatedly store a full campaign snapshot.
+
+Compression uses Python's built-in XZ/LZMA2 support at preset 9 with EXTREME mode. Compression is single-threaded and the launcher runs the publisher under `nice`/`ionice`. Chunks default to 45 MiB, below GitHub's 50 MiB warning threshold and 100 MiB hard per-file limit.
+
+Each source file, archive bundle, and chunk is SHA-256 protected. Commit messages continue to record campaign progress and also report newly archived data.
 
 If a push fails temporarily, the campaign continues and the publisher retries later.
+
+### Restore from GitHub
+
+Check out or fetch the progress branch, then run:
+
+```bash
+git fetch origin campaign-progress/mqt_4_14_cpu
+git worktree add /tmp/qsim-progress origin/campaign-progress/mqt_4_14_cpu
+
+python3 scripts/decompress_campaign_archives.py \
+  --archive-dir /tmp/qsim-progress/campaign_archive/mqt_4_14_cpu \
+  --output-dir /raid/g.bisicchia/restored-mqt_4_14_cpu
+```
+
+The restore tool verifies every chunk SHA-256, verifies the reassembled compressed bundle SHA-256, extracts bundles in sequence, rejects unsafe archive paths and links, then verifies SHA-256 for every restored file.
+
+To verify the compressed archive without extracting it:
+
+```bash
+python3 scripts/decompress_campaign_archives.py \
+  --archive-dir /tmp/qsim-progress/campaign_archive/mqt_4_14_cpu \
+  --output-dir /raid/g.bisicchia/restored-mqt_4_14_cpu \
+  --verify-only
+```
+
+Note that GitHub repositories are not ideal bulk-data stores. Splitting avoids the per-file upload limit, but the total repository history can still become large.
 
 ## Resume
 

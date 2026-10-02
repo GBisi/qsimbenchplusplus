@@ -11,7 +11,7 @@ AER_THREADS="${QSIM_AER_THREADS:-1}"
 STATUS_INTERVAL="${QSIM_STATUS_INTERVAL:-900}"
 MIN_FREE_GIB="${QSIM_MIN_FREE_GIB:-100}"
 NICE_LEVEL="${QSIM_NICE_LEVEL:-10}"
-FLUSH_EVERY="${QSIM_FLUSH_EVERY:-10}"
+FLUSH_EVERY="${QSIM_FLUSH_EVERY:-10}"\nARCHIVE_CHUNK_MIB="${QSIM_ARCHIVE_CHUNK_MIB:-45}"\nARCHIVE_XZ_PRESET="${QSIM_ARCHIVE_XZ_PRESET:-9}"
 
 ALGORITHMS="dj,qaoa,qft,randomcircuit,qnn,vqe_real_amp,bv,ae"
 SIZES="4-14"
@@ -31,7 +31,7 @@ if [[ -z "${QSIM_OUTPUT_ROOT:-}" ]]; then
   fi
 fi
 
-for v in "$WORKERS" "$AER_THREADS" "$STATUS_INTERVAL" "$MIN_FREE_GIB" "$FLUSH_EVERY"; do
+for v in "$WORKERS" "$AER_THREADS" "$STATUS_INTERVAL" "$MIN_FREE_GIB" "$FLUSH_EVERY" "$ARCHIVE_CHUNK_MIB"; do
   [[ "$v" =~ ^[1-9][0-9]*$ ]] || { echo "Resource settings must be positive integers." >&2; exit 2; }
 done
 
@@ -87,7 +87,7 @@ campaign() {
 echo "Source: $SOURCE_BRANCH @ $SOURCE_SHA"
 echo "Output: $OUTPUT_DIR"
 echo "CPU concurrency: $WORKERS workers x $AER_THREADS Aer thread(s)"
-echo "CUDA visibility: disabled"
+echo "CUDA visibility: disabled"\necho "Archive: XZ preset $ARCHIVE_XZ_PRESET + EXTREME, chunks ${ARCHIVE_CHUNK_MIB} MiB"
 
 uv sync --frozen --extra dev
 
@@ -131,9 +131,10 @@ campaign "$CAMPAIGN_ID" "$OUTPUT_DIR" "$ALGORITHMS" "$SIZES" "$BACKENDS" "$SEEDS
   > >(tee -a "$CAMPAIGN_LOG") 2>&1 &
 CAMPAIGN_PID=$!
 
-python3 scripts/push_campaign_status.py \
+lowprio python3 scripts/push_campaign_status.py \
   --repo "$REPO_ROOT" --output-dir "$OUTPUT_DIR" --campaign-id "$CAMPAIGN_ID" \
   --pid "$CAMPAIGN_PID" --interval "$STATUS_INTERVAL" --branch "$STATUS_BRANCH" --remote origin \
+  --archive-data --chunk-mib "$ARCHIVE_CHUNK_MIB" --xz-preset "$ARCHIVE_XZ_PRESET" \
   > >(tee -a "$STATUS_LOG") 2>&1 &
 WATCHER_PID=$!
 
