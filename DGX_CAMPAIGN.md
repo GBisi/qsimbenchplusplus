@@ -5,7 +5,7 @@ This branch adds a guarded launcher for the full 4-14 qubit MQT Bench campaign o
 The launcher:
 
 - forces CPU-only execution with `CUDA_VISIBLE_DEVICES=""`
-- defaults to 4 worker processes and 1 Aer thread per worker
+- defaults to 8 worker processes and 1 Aer thread per worker
 - disables nested Qiskit process parallelism
 - uses `nice` and `ionice` when available
 - refuses to start if the output filesystem has less than 100 GiB free
@@ -50,7 +50,7 @@ The preflight is stamped by source commit, so restarting the same revision does 
 Defaults:
 
 ```text
-QSIM_WORKERS=4
+QSIM_WORKERS=8
 QSIM_AER_THREADS=1
 QSIM_STATUS_INTERVAL=900
 QSIM_MIN_FREE_GIB=100
@@ -59,10 +59,10 @@ QSIM_FLUSH_EVERY=10
 QSIM_CAMPAIGN_ID=mqt_4_14_cpu
 ```
 
-For a shared machine, start with 4 workers. Increase to 8 only after the pilot shows enough headroom and doing so is acceptable to the other users:
+The default is 8 single-threaded workers. If the host becomes busy, reduce it immediately:
 
 ```bash
-export QSIM_WORKERS=8
+export QSIM_WORKERS=4
 ```
 
 Do not increase both workers and Aer threads casually.
