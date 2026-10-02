@@ -527,7 +527,7 @@ def main() -> int:
     parser.add_argument("--branch", default=None)
     parser.add_argument("--remote", default="origin")
     parser.add_argument("--archive-data", action="store_true")
-    parser.add_argument("--chunk-mib", type=int, default=90)
+    parser.add_argument("--chunk-mib", type=int, default=45)
     parser.add_argument("--xz-preset", type=int, default=9, choices=range(0, 10))
     parser.add_argument("--no-xz-extreme", action="store_true")
     parser.add_argument("--min-stable-age", type=int, default=15)
