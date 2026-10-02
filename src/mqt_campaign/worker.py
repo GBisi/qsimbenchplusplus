@@ -356,7 +356,9 @@ def execute_single_run(task: dict[str, Any]) -> dict[str, Any]:
         "two_qubit_ops_before": two_qubit_op_count(circuit),
         "two_qubit_ops_after": two_qubit_op_count(transpiled),
         "openqasm_original_version": original_qasm["version"],
-        "openqasm_transpiled_version": transpiled_qasm["version"],\n        "openqasm_original_fallback_reason": original_qasm["fallback_reason"],\n        "openqasm_transpiled_fallback_reason": transpiled_qasm["fallback_reason"],
+        "openqasm_transpiled_version": transpiled_qasm["version"],
+        "openqasm_original_fallback_reason": original_qasm["fallback_reason"],
+        "openqasm_transpiled_fallback_reason": transpiled_qasm["fallback_reason"],
     }
 
     backend_metrics_row = {
