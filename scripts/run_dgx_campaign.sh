@@ -5,13 +5,13 @@ REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 [[ -n "$REPO_ROOT" ]] || { echo "Run from inside the repository." >&2; exit 2; }
 cd "$REPO_ROOT"
 
-CAMPAIGN_ID="\${QSIM_CAMPAIGN_ID:-mqt_4_14_cpu}"
-WORKERS="\${QSIM_WORKERS:-4}"
-AER_THREADS="\${QSIM_AER_THREADS:-1}"
-STATUS_INTERVAL="\${QSIM_STATUS_INTERVAL:-900}"
-MIN_FREE_GIB="\${QSIM_MIN_FREE_GIB:-100}"
-NICE_LEVEL="\${QSIM_NICE_LEVEL:-10}"
-FLUSH_EVERY="\${QSIM_FLUSH_EVERY:-10}"
+CAMPAIGN_ID="${QSIM_CAMPAIGN_ID:-mqt_4_14_cpu}"
+WORKERS="${QSIM_WORKERS:-4}"
+AER_THREADS="${QSIM_AER_THREADS:-1}"
+STATUS_INTERVAL="${QSIM_STATUS_INTERVAL:-900}"
+MIN_FREE_GIB="${QSIM_MIN_FREE_GIB:-100}"
+NICE_LEVEL="${QSIM_NICE_LEVEL:-10}"
+FLUSH_EVERY="${QSIM_FLUSH_EVERY:-10}"
 
 ALGORITHMS="dj,qaoa,qft,randomcircuit,qnn,vqe_real_amp,bv,ae"
 SIZES="4-14"
@@ -19,8 +19,8 @@ BACKENDS="FakeFez,FakeTorino,FakeSherbrooke,FakeKyoto,FakeKyiv,FakeKawasaki,Fake
 SEEDS="0,1,2,3,4"
 SHOTS=100000
 
-if [[ -z "\${QSIM_OUTPUT_ROOT:-}" ]]; then
-  if [[ -n "\${SCRATCH:-}" && -d "$SCRATCH" && -w "$SCRATCH" ]]; then
+if [[ -z "${QSIM_OUTPUT_ROOT:-}" ]]; then
+  if [[ -n "${SCRATCH:-}" && -d "$SCRATCH" && -w "$SCRATCH" ]]; then
     QSIM_OUTPUT_ROOT="$SCRATCH/qsimbenchplusplus"
   elif [[ -d "/scratch/$USER" && -w "/scratch/$USER" ]]; then
     QSIM_OUTPUT_ROOT="/scratch/$USER/qsimbenchplusplus"
@@ -51,7 +51,7 @@ mkdir -p "$OUTPUT_DIR" "$LOG_DIR" "$PREFLIGHT_DIR"
 
 FREE_KB="$(df -Pk "$OUTPUT_ROOT" | awk 'NR==2 {print $4}')"
 (( FREE_KB >= MIN_FREE_GIB * 1024 * 1024 )) || {
-  echo "Refusing to start: less than \${MIN_FREE_GIB} GiB free on $OUTPUT_ROOT." >&2
+  echo "Refusing to start: less than ${MIN_FREE_GIB} GiB free on $OUTPUT_ROOT." >&2
   exit 2
 }
 
@@ -63,7 +63,7 @@ export NUMEXPR_NUM_THREADS="$AER_THREADS"
 export QISKIT_PARALLEL=FALSE
 export QISKIT_NUM_PROCS=1
 export PYTHONHASHSEED=0
-export MALLOC_ARENA_MAX="\${MALLOC_ARENA_MAX:-2}"
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
 
 lowprio() {
   if command -v ionice >/dev/null; then
@@ -115,8 +115,8 @@ cat > "$OUTPUT_DIR/launcher_metadata.json" <<EOF
 }
 EOF
 
-CAMPAIGN_LOG="$LOG_DIR/\${CAMPAIGN_ID}_campaign.log"
-STATUS_LOG="$LOG_DIR/\${CAMPAIGN_ID}_status.log"
+CAMPAIGN_LOG="$LOG_DIR/${CAMPAIGN_ID}_campaign.log"
+STATUS_LOG="$LOG_DIR/${CAMPAIGN_ID}_status.log"
 STATUS_BRANCH="campaign-progress/$CAMPAIGN_ID"
 
 CAMPAIGN_PID=""
