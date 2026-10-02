@@ -11,7 +11,9 @@ AER_THREADS="${QSIM_AER_THREADS:-1}"
 STATUS_INTERVAL="${QSIM_STATUS_INTERVAL:-900}"
 MIN_FREE_GIB="${QSIM_MIN_FREE_GIB:-100}"
 NICE_LEVEL="${QSIM_NICE_LEVEL:-10}"
-FLUSH_EVERY="${QSIM_FLUSH_EVERY:-10}"\nARCHIVE_CHUNK_MIB="${QSIM_ARCHIVE_CHUNK_MIB:-45}"\nARCHIVE_XZ_PRESET="${QSIM_ARCHIVE_XZ_PRESET:-9}"
+FLUSH_EVERY="${QSIM_FLUSH_EVERY:-10}"
+ARCHIVE_CHUNK_MIB="${QSIM_ARCHIVE_CHUNK_MIB:-45}"
+ARCHIVE_XZ_PRESET="${QSIM_ARCHIVE_XZ_PRESET:-9}"
 
 ALGORITHMS="dj,qaoa,qft,randomcircuit,qnn,vqe_real_amp,bv,ae"
 SIZES="4-14"
@@ -34,6 +36,10 @@ fi
 for v in "$WORKERS" "$AER_THREADS" "$STATUS_INTERVAL" "$MIN_FREE_GIB" "$FLUSH_EVERY" "$ARCHIVE_CHUNK_MIB"; do
   [[ "$v" =~ ^[1-9][0-9]*$ ]] || { echo "Resource settings must be positive integers." >&2; exit 2; }
 done
+[[ "$ARCHIVE_XZ_PRESET" =~ ^[0-9]$ ]] || {
+  echo "QSIM_ARCHIVE_XZ_PRESET must be an integer from 0 through 9." >&2
+  exit 2
+}
 
 command -v uv >/dev/null || { echo "uv is required." >&2; exit 2; }
 git config user.name >/dev/null || { echo "Configure git user.name first." >&2; exit 2; }
@@ -66,7 +72,7 @@ export PYTHONHASHSEED=0
 export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
 
 lowprio() {
-  if command -v ionice >/dev/null; then
+  if command -v ionice >/dev/null 2>&1; then
     nice -n "$NICE_LEVEL" ionice -c 2 -n 7 "$@"
   else
     nice -n "$NICE_LEVEL" "$@"
@@ -87,7 +93,8 @@ campaign() {
 echo "Source: $SOURCE_BRANCH @ $SOURCE_SHA"
 echo "Output: $OUTPUT_DIR"
 echo "CPU concurrency: $WORKERS workers x $AER_THREADS Aer thread(s)"
-echo "CUDA visibility: disabled"\necho "Archive: XZ preset $ARCHIVE_XZ_PRESET + EXTREME, chunks ${ARCHIVE_CHUNK_MIB} MiB"
+echo "CUDA visibility: disabled"
+echo "Archive: XZ preset $ARCHIVE_XZ_PRESET + EXTREME, chunks ${ARCHIVE_CHUNK_MIB} MiB"
 
 uv sync --frozen --extra dev
 
@@ -111,7 +118,9 @@ cat > "$OUTPUT_DIR/launcher_metadata.json" <<EOF
   "aer_threads_per_worker": $AER_THREADS,
   "shots": $SHOTS,
   "sizes": "$SIZES",
-  "store_shot_outcomes": false
+  "store_shot_outcomes": false,
+  "archive_compression": "xz-lzma2-preset-${ARCHIVE_XZ_PRESET}-extreme",
+  "archive_chunk_mib": $ARCHIVE_CHUNK_MIB
 }
 EOF
 
