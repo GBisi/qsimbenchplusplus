@@ -260,6 +260,10 @@ WHERE noisy.backend_name != 'aer_simulator'
   AND ideal.backend_name = 'aer_simulator';
 ```
 
+## Shared DGX CPU campaign (4-14 qubits)
+
+For the guarded CPU-only 4-14 qubit launcher, preflight sequence, resource controls, resumable production run, and periodic GitHub progress commits, see [DGX_CAMPAIGN.md](DGX_CAMPAIGN.md).
+
 ## Tests
 
 ```bash

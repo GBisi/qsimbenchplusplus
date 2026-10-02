@@ -195,8 +195,12 @@ def normalize_memory_bitstring(raw: str) -> str:
     return raw.replace(" ", "")
 
 
+def should_store_shot_outcomes(task: dict[str, Any]) -> bool:
+    return bool(task.get("store_shot_outcomes", True))
+
+
 def write_shot_outcomes(output_dir: Path, task: dict[str, Any], memory: list[str]) -> Path | None:
-    if not task.get("store_shot_outcomes", True):
+    if not should_store_shot_outcomes(task):
         return None
     path = shot_outcomes_path(output_dir, task)
     rows: list[dict[str, Any]] = []
@@ -282,15 +286,16 @@ def execute_single_run(task: dict[str, Any]) -> dict[str, Any]:
     transpiled_qasm = export_openqasm(transpiled, transpiled_qasm_path)
 
     simulation_t0 = time.perf_counter()
+    store_shot_outcomes = should_store_shot_outcomes(task)
     job = simulator.run(
         transpiled,
         shots=int(task["shots"]),
-        memory=True,
+        memory=store_shot_outcomes,
         seed_simulator=int(task["simulator_seed"]),
     )
     sim_result = job.result()
     counts = {str(k): int(v) for k, v in sim_result.get_counts(0).items()}
-    memory = [str(x) for x in sim_result.get_memory(0)]
+    memory = [str(x) for x in sim_result.get_memory(0)] if store_shot_outcomes else []
     simulation_time_sec = time.perf_counter() - simulation_t0
 
     shot_path = write_shot_outcomes(output_dir, task, memory)
