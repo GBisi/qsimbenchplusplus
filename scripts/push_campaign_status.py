@@ -205,6 +205,9 @@ def publish(worktree: Path, remote: str, branch: str, data: dict[str, Any]) -> b
 
     previous = read_json(json_path)
     if previous is not None and fingerprint(previous) == fingerprint(data):
+        pushed = git(worktree, "push", remote, f"HEAD:refs/heads/{branch}", check=False)
+        if pushed.returncode != 0:
+            raise RuntimeError(pushed.stderr.strip() or "git push retry failed")
         return False
 
     json_path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
