@@ -2927,6 +2927,22 @@
       ],
       "sequence": 183,
       "uncompressed_bytes": 99236
+    },
+    {
+      "archive_sha256": "1d834c115f471f52ac42c64d5454a15b2ab15081f0903bea5223529d0918427d",
+      "compressed_bytes": 15004,
+      "created_at_utc": "2026-10-08T03:50:00.935739+00:00",
+      "file_count": 2,
+      "id": "bundle-000184",
+      "parts": [
+        {
+          "path": "bundles/bundle-000184.tar.xz.part-0000",
+          "sha256": "1d834c115f471f52ac42c64d5454a15b2ab15081f0903bea5223529d0918427d",
+          "size": 15004
+        }
+      ],
+      "sequence": 184,
+      "uncompressed_bytes": 245416
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -31661,6 +31677,12 @@
       "sha256": "a8edb2deac3c14fef66eeb1b9d70a3a469e87785bb350a160f82fca6b603063a",
       "size": 93896
     },
+    "artifacts/runs/algorithm=randomcircuit/backend_name=FakeKyiv/circuit_size=12/seed=3/run_id=ec14300f79bfd53f/result.json": {
+      "bundle": "bundle-000184",
+      "mtime_ns": 1791431382650209446,
+      "sha256": "cd4c92fcffdde4b6f3e8218c1651cd4d56dd80ac87812d21ecf9f6eb4ae3abc7",
+      "size": 245359
+    },
     "artifacts/runs/algorithm=randomcircuit/backend_name=FakeKyiv/circuit_size=13/seed=0/run_id=1138b062fbc6812b/circuit_original.qasm": {
       "bundle": "bundle-000093",
       "mtime_ns": 1791218399491862496,
@@ -49769,6 +49791,12 @@
       "sha256": "651caae4bc71e86520dd8eb4b00a02fab2a9b693b091530cc0eb8831dc1d98ba",
       "size": 57
     },
+    "state/completed/ec14300f79bfd53f.json": {
+      "bundle": "bundle-000184",
+      "mtime_ns": 1791431382690210174,
+      "sha256": "243d3e60056db3979434ffc30ce69d1bd907a63d25eb47a60626afbdc34e12af",
+      "size": 57
+    },
     "state/completed/ecab88bd6746571a.json": {
       "bundle": "bundle-000006",
       "mtime_ns": 1790949130575811469,
@@ -55549,6 +55577,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-08T02:49:51.880717+00:00",
+  "updated_at_utc": "2026-10-08T03:50:00.935770+00:00",
   "version": 1
 }
