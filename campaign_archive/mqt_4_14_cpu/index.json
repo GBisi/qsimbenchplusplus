@@ -3583,6 +3583,22 @@
       ],
       "sequence": 224,
       "uncompressed_bytes": 141586
+    },
+    {
+      "archive_sha256": "91bb401de2484d49b7a28e13167834df863404ffd5d9e3ff9727b03757eacf1e",
+      "compressed_bytes": 59708,
+      "created_at_utc": "2026-10-08T18:24:16.792416+00:00",
+      "file_count": 2,
+      "id": "bundle-000225",
+      "parts": [
+        {
+          "path": "bundles/bundle-000225.tar.xz.part-0000",
+          "sha256": "91bb401de2484d49b7a28e13167834df863404ffd5d9e3ff9727b03757eacf1e",
+          "size": 59708
+        }
+      ],
+      "sequence": 225,
+      "uncompressed_bytes": 963359
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -22224,6 +22240,12 @@
       "mtime_ns": 1791481992653732930,
       "sha256": "9767004ddd58309dfd20ae0a79b292f6fde712dd22a488ba24af9baf33db4612",
       "size": 45615
+    },
+    "artifacts/runs/algorithm=qaoa/backend_name=FakeKyiv/circuit_size=14/seed=2/run_id=e2bb36a780d6ba22/result.json": {
+      "bundle": "bundle-000225",
+      "mtime_ns": 1791483835048708911,
+      "sha256": "7729d7ce94b936c8fc682fc9a792d8e0ccdf0d8c7609f0afdfac70a13e44b072",
+      "size": 963302
     },
     "artifacts/runs/algorithm=qaoa/backend_name=FakeKyiv/circuit_size=14/seed=3/run_id=fc95581dc265de3c/circuit_original.qasm": {
       "bundle": "bundle-000163",
@@ -61627,6 +61649,12 @@
       "sha256": "83fc5a4b7d2b5001b6d5645da750d00d11636922c4f7da507c3a72140f45624f",
       "size": 57
     },
+    "state/completed/e2bb36a780d6ba22.json": {
+      "bundle": "bundle-000225",
+      "mtime_ns": 1791483835104709885,
+      "sha256": "078983bc8b0272720624c7ae86cf5a9e4c7e3973d669466b72b4685c07e5f599",
+      "size": 57
+    },
     "state/completed/e2cfb0c944fead16.json": {
       "bundle": "bundle-000060",
       "mtime_ns": 1791078786113729054,
@@ -69405,6 +69433,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-08T17:54:09.805269+00:00",
+  "updated_at_utc": "2026-10-08T18:24:16.792441+00:00",
   "version": 1
 }
