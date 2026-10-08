@@ -3599,6 +3599,22 @@
       ],
       "sequence": 225,
       "uncompressed_bytes": 963359
+    },
+    {
+      "archive_sha256": "0f71e13d42752cfd2baa807bfe7206b4d69841068cbc076be2d401ea0d309797",
+      "compressed_bytes": 4852,
+      "created_at_utc": "2026-10-08T18:39:19.914760+00:00",
+      "file_count": 2,
+      "id": "bundle-000226",
+      "parts": [
+        {
+          "path": "bundles/bundle-000226.tar.xz.part-0000",
+          "sha256": "0f71e13d42752cfd2baa807bfe7206b4d69841068cbc076be2d401ea0d309797",
+          "size": 4852
+        }
+      ],
+      "sequence": 226,
+      "uncompressed_bytes": 67925
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -37337,6 +37353,18 @@
       "sha256": "472f3b8b01f31fa8cbd4355a0d0917293a52b787c5a468013b28d075a9c93177",
       "size": 133685
     },
+    "artifacts/runs/algorithm=randomcircuit/backend_name=FakeAachen/circuit_size=12/seed=1/run_id=8afa8000a0870b83/circuit_original.qasm": {
+      "bundle": "bundle-000226",
+      "mtime_ns": 1791483845000882019,
+      "sha256": "5788775cded1364f9fb978ebf97a046e1ea46a3c4cd25fe3882e3bc950be04fa",
+      "size": 5340
+    },
+    "artifacts/runs/algorithm=randomcircuit/backend_name=FakeAachen/circuit_size=12/seed=1/run_id=8afa8000a0870b83/circuit_transpiled.qasm": {
+      "bundle": "bundle-000226",
+      "mtime_ns": 1791483845240886193,
+      "sha256": "383d227a68223495e33a8a95662970f8a3af9cafed2140ac5159e3ffb464da93",
+      "size": 62585
+    },
     "artifacts/runs/algorithm=randomcircuit/backend_name=FakeAachen/circuit_size=13/seed=0/run_id=c33c892f56a79d4d/circuit_original.qasm": {
       "bundle": "bundle-000222",
       "mtime_ns": 1791478878907310952,
@@ -69433,6 +69461,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-08T18:24:16.792441+00:00",
+  "updated_at_utc": "2026-10-08T18:39:19.914783+00:00",
   "version": 1
 }
