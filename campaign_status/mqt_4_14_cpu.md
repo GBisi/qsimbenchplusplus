@@ -1,6 +1,6 @@
 # Campaign status: mqt_4_14_cpu
 
-- Updated: `2026-10-09T18:28:58.948663+00:00`
+- Updated: `2026-10-09T18:44:01.996498+00:00`
 - Source commit: `15ef9dd21fa1924d4691f2023a694af3e90a1116`
 - Host: `dgx-a100-2`
 - Progress: **2661 / 3960** (67.20%)
@@ -9,7 +9,7 @@
 - Remaining: **1299**
 - Latest run id: `ac6d7f6ff541af58`
 - Free disk: `5586.36 GiB`
-- Load average: `14.8, 15.94, 16.39`
+- Load average: `14.79, 14.9, 15.49`
 
 ## Incremental archive
 
