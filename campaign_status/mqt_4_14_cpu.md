@@ -1,23 +1,23 @@
 # Campaign status: mqt_4_14_cpu
 
-- Updated: `2026-10-09T09:57:17.697544+00:00`
+- Updated: `2026-10-09T10:12:20.102623+00:00`
 - Source commit: `15ef9dd21fa1924d4691f2023a694af3e90a1116`
 - Host: `dgx-a100-2`
-- Progress: **2587 / 3960** (65.33%)
-- Successful: **2587**
+- Progress: **2607 / 3960** (65.83%)
+- Successful: **2607**
 - Failed: **0**
-- Remaining: **1373**
-- Latest run id: `df98c1bd1f7f3e70`
-- Free disk: `5650.28 GiB`
-- Load average: `15.22, 16.33, 17.58`
+- Remaining: **1353**
+- Latest run id: `eedb91d67c9fc669`
+- Free disk: `5650.27 GiB`
+- Load average: `14.75, 15.75, 16.67`
 
 ## Incremental archive
 
-- Bundles: **237**
-- Archived files: **11408**
-- Original bytes represented: **546.1 MiB**
-- Compressed bytes in Git: **53.0 MiB**
-- Compression ratio: **10.30x**
+- Bundles: **238**
+- Archived files: **11496**
+- Original bytes represented: **548.9 MiB**
+- Compressed bytes in Git: **53.4 MiB**
+- Compression ratio: **10.28x**
 
 Archives are immutable incremental tar.xz bundles split into GitHub-safe chunks.
 Later bundles overwrite older versions of a path during restore.
