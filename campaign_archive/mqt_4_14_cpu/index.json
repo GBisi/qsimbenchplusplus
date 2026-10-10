@@ -3983,6 +3983,22 @@
       ],
       "sequence": 249,
       "uncompressed_bytes": 776653
+    },
+    {
+      "archive_sha256": "6d85b99859f934f3a5dc88bb898f4cc95f9844cbdc8a4d29ed898f653ee2d785",
+      "compressed_bytes": 69388,
+      "created_at_utc": "2026-10-10T00:15:01.136297+00:00",
+      "file_count": 28,
+      "id": "bundle-000250",
+      "parts": [
+        {
+          "path": "bundles/bundle-000250.tar.xz.part-0000",
+          "sha256": "6d85b99859f934f3a5dc88bb898f4cc95f9844cbdc8a4d29ed898f653ee2d785",
+          "size": 69388
+        }
+      ],
+      "sequence": 250,
+      "uncompressed_bytes": 501528
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -25991,6 +26007,24 @@
       "sha256": "6c2266277b3fcf2225896d031e1269c849d2fb01cbcc5d5bf52df7807afaa234",
       "size": 124365
     },
+    "artifacts/runs/algorithm=qaoa/backend_name=FakeSherbrooke/circuit_size=11/seed=4/run_id=fc67ddc7f3b1b8be/circuit_original.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591236005699482,
+      "sha256": "ab636ca75d3d01d103326d2ad207c2f2c6d295cabbc3d13b1b65a7e810deb4cb",
+      "size": 3336
+    },
+    "artifacts/runs/algorithm=qaoa/backend_name=FakeSherbrooke/circuit_size=11/seed=4/run_id=fc67ddc7f3b1b8be/circuit_transpiled.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591236109701567,
+      "sha256": "21ee578ee8adbbb60cb715e18d73123f2057c48a600cb4bf683acf4de0c65235",
+      "size": 21687
+    },
+    "artifacts/runs/algorithm=qaoa/backend_name=FakeSherbrooke/circuit_size=11/seed=4/run_id=fc67ddc7f3b1b8be/result.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591251190003836,
+      "sha256": "a6e259095cdaa9c3824380e7b99771f0c6f66f94688ba534815e3067cc244cd4",
+      "size": 124390
+    },
     "artifacts/runs/algorithm=qaoa/backend_name=FakeSherbrooke/circuit_size=12/seed=0/run_id=484abf17fd6d3218/circuit_original.qasm": {
       "bundle": "bundle-000002",
       "mtime_ns": 1790945446572486036,
@@ -29134,6 +29168,24 @@
       "mtime_ns": 1791543784553405934,
       "sha256": "eb405c096cb6a6d1993c84a99b4effd9b1ace566e192afc8a5364f5d2058d349",
       "size": 33384
+    },
+    "artifacts/runs/algorithm=qft/backend_name=FakeFez/circuit_size=9/seed=0/run_id=b041e1089df1193a/circuit_original.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591221533409373,
+      "sha256": "2512e648570d5e04137dbd7eb3b56d09659c41b015ef1f707b979feb35731931",
+      "size": 2006
+    },
+    "artifacts/runs/algorithm=qft/backend_name=FakeFez/circuit_size=9/seed=0/run_id=b041e1089df1193a/circuit_transpiled.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591221609410896,
+      "sha256": "5a36e4ed9f4230b3cc1c15b3e20b2636486665a9ff4c45c277bcbc5a319545be",
+      "size": 12023
+    },
+    "artifacts/runs/algorithm=qft/backend_name=FakeFez/circuit_size=9/seed=0/run_id=b041e1089df1193a/result.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591228977558601,
+      "sha256": "8be75a944bdfbcf0ee96b3155753595eb1f5048aeeb217328da60c80973dfb7f",
+      "size": 47178
     },
     "artifacts/runs/algorithm=qft/backend_name=FakeFez/circuit_size=9/seed=1/run_id=105e942b554ede04/circuit_original.qasm": {
       "bundle": "bundle-000020",
@@ -33749,6 +33801,24 @@
       "sha256": "dedcd275c6f15a738cbecd5ce3227c1a74c83f643950053d7a8a2cb2df37650c",
       "size": 9849
     },
+    "artifacts/runs/algorithm=qft/backend_name=aer_simulator/circuit_size=7/seed=4/run_id=eafa1170d12b530c/circuit_original.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591270726395380,
+      "sha256": "042413d85b8d07fe4f3bd1a700c826609cb43da1be4a902722bd2a962d58e8c4",
+      "size": 1307
+    },
+    "artifacts/runs/algorithm=qft/backend_name=aer_simulator/circuit_size=7/seed=4/run_id=eafa1170d12b530c/circuit_transpiled.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591270834397544,
+      "sha256": "690a17bf31323199435b364c4d050cdec074459420607aed24cdccfcead3967c",
+      "size": 835
+    },
+    "artifacts/runs/algorithm=qft/backend_name=aer_simulator/circuit_size=7/seed=4/run_id=eafa1170d12b530c/result.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591271038401633,
+      "sha256": "f870a45c3e567fc9fda9cd79e9bdeaacd7ea61f9814ab354139d7f6dd3546ab9",
+      "size": 9849
+    },
     "artifacts/runs/algorithm=qft/backend_name=aer_simulator/circuit_size=8/seed=0/run_id=5cb968d8d113ef13/circuit_original.qasm": {
       "bundle": "bundle-000025",
       "mtime_ns": 1790980133434518807,
@@ -33928,6 +33998,18 @@
       "mtime_ns": 1791105721515414179,
       "sha256": "a7a4ac96a33c5424d24c466c400409fa652d99cbc3251a5ae0eca183738f1d07",
       "size": 69090
+    },
+    "artifacts/runs/algorithm=qnn/backend_name=FakeAachen/circuit_size=10/seed=1/run_id=a5a0ed0f77256adb/circuit_original.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591283782657024,
+      "sha256": "45bafcc59290a3d1394cc024b2a7ac2434cba7d53060f27cd704417e204e5be1",
+      "size": 1789
+    },
+    "artifacts/runs/algorithm=qnn/backend_name=FakeAachen/circuit_size=10/seed=1/run_id=a5a0ed0f77256adb/circuit_transpiled.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591283806657506,
+      "sha256": "37033484a7084215262475a5482975b1c76a2bbf5b3b48688f5f0ddab2833f97",
+      "size": 2073
     },
     "artifacts/runs/algorithm=qnn/backend_name=FakeAachen/circuit_size=10/seed=2/run_id=6837a15c67e78134/circuit_original.qasm": {
       "bundle": "bundle-000121",
@@ -38698,6 +38780,24 @@
       "mtime_ns": 1791289028259583595,
       "sha256": "310a36025316e6c34b2a28a1b78d47765292ba3e39fb5f4d21cb479bb46dfaa3",
       "size": 38137
+    },
+    "artifacts/runs/algorithm=qnn/backend_name=FakeSherbrooke/circuit_size=9/seed=1/run_id=bcaf56d10839179c/circuit_original.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591258618152714,
+      "sha256": "4a18190afb8d2aac2d5695db8ca757641c103a2a64e8d97862a85002249b4bfc",
+      "size": 1611
+    },
+    "artifacts/runs/algorithm=qnn/backend_name=FakeSherbrooke/circuit_size=9/seed=1/run_id=bcaf56d10839179c/circuit_transpiled.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591258638153116,
+      "sha256": "beb18a474ecea23a80ff11227de448f4efad32b9d287e4a6bb15e501fc556a2c",
+      "size": 1919
+    },
+    "artifacts/runs/algorithm=qnn/backend_name=FakeSherbrooke/circuit_size=9/seed=1/run_id=bcaf56d10839179c/result.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591260778196006,
+      "sha256": "ca4bb2942e7025306575c3f218c208b6eac3a9f4932af7e7a7a33211bd9f5bd6",
+      "size": 38154
     },
     "artifacts/runs/algorithm=qnn/backend_name=FakeSherbrooke/circuit_size=9/seed=2/run_id=53e006e2d0cef290/circuit_original.qasm": {
       "bundle": "bundle-000060",
@@ -44879,6 +44979,12 @@
       "sha256": "29096b08ae58d409aec9b762a38d169d8d1ae73df59df43cdec79ab0f85adf40",
       "size": 55276
     },
+    "artifacts/runs/algorithm=randomcircuit/backend_name=FakeTorino/circuit_size=11/seed=4/run_id=0a26a71983f35b4c/result.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591203941056680,
+      "sha256": "3ad9308c7ebeda1dbd252cb560658d80331d2ec394a57cbf6e32632bb939ed4e",
+      "size": 131199
+    },
     "artifacts/runs/algorithm=randomcircuit/backend_name=FakeTorino/circuit_size=12/seed=0/run_id=c9083ebf446e5386/circuit_original.qasm": {
       "bundle": "bundle-000104",
       "mtime_ns": 1791231207560183929,
@@ -48478,6 +48584,24 @@
       "mtime_ns": 1791177913197105089,
       "sha256": "c908d4f09fb84df01352159a6080667fd10f5eac7e98774117139a07823b22a4",
       "size": 12505
+    },
+    "artifacts/runs/algorithm=vqe_real_amp/backend_name=FakeKyiv/circuit_size=4/seed=3/run_id=1e84da278b1c5bd1/circuit_original.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591268062341990,
+      "sha256": "c17e768807e1f820dbfb4d80cf00ec5eac6a64177032b4392c8d9940bf1a0366",
+      "size": 779
+    },
+    "artifacts/runs/algorithm=vqe_real_amp/backend_name=FakeKyiv/circuit_size=4/seed=3/run_id=1e84da278b1c5bd1/circuit_transpiled.qasm": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591268086342471,
+      "sha256": "2d66ebe64897b039e1f540d83645dbb3f752bfff213c5854567708db60b4a80f",
+      "size": 1240
+    },
+    "artifacts/runs/algorithm=vqe_real_amp/backend_name=FakeKyiv/circuit_size=4/seed=3/run_id=1e84da278b1c5bd1/result.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591270698394818,
+      "sha256": "dc07223369dd8cb32628385477f9bcfa4a10c5c528b88c8e1c60588ddc002c3e",
+      "size": 12506
     },
     "artifacts/runs/algorithm=vqe_real_amp/backend_name=FakeKyiv/circuit_size=5/seed=0/run_id=4803e06937004bc8/circuit_original.qasm": {
       "bundle": "bundle-000140",
@@ -53057,6 +53181,12 @@
       "sha256": "0047dcf1c2c59ae35e6860f1224a8304e0f091a6a44d2d642fb901fea14422b1",
       "size": 57
     },
+    "state/completed/0a26a71983f35b4c.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591204025058365,
+      "sha256": "b7892bbc25a0a14b42a8b74a1b96f5eb585661458e9bc84f00771f09f651e281",
+      "size": 57
+    },
     "state/completed/0a28e1f4b7edefe9.json": {
       "bundle": "bundle-000066",
       "mtime_ns": 1791101005794175894,
@@ -54285,6 +54415,12 @@
       "bundle": "bundle-000160",
       "mtime_ns": 1791349771521249400,
       "sha256": "ce08350ef94289e5ec3f18c86adb04ff2d70cb82360b5014d8882efeb68ab1ff",
+      "size": 57
+    },
+    "state/completed/1e84da278b1c5bd1.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591270726395380,
+      "sha256": "9376c31051477ecb5857833742f187221e527e98f1177a9643dfc09a3ad010d4",
       "size": 57
     },
     "state/completed/1e8c14088d20b776.json": {
@@ -63401,6 +63537,12 @@
       "sha256": "b5a2e601b7047b20b7fc9608479b12b7809b3c185a04014f8af1e741dd8686d0",
       "size": 57
     },
+    "state/completed/b041e1089df1193a.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591229037559804,
+      "sha256": "d203ae795e61e2ab1b05be239462da2cead48799b628fb8f88708b4c31c101ca",
+      "size": 57
+    },
     "state/completed/b06c823cafe002af.json": {
       "bundle": "bundle-000126",
       "mtime_ns": 1791263445394426665,
@@ -64149,6 +64291,12 @@
       "bundle": "bundle-000053",
       "mtime_ns": 1791048187833232141,
       "sha256": "2a05fe0e8826f51651d691c8464294b227f286127a4a093a3ad4232b83a07c7a",
+      "size": 57
+    },
+    "state/completed/bcaf56d10839179c.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591260806196567,
+      "sha256": "b0b55ceffa5bee367fe36ae34ddbb0c60d774c47f148cfb56e26f341315ff574",
       "size": 57
     },
     "state/completed/bccc3a5b1c6912bf.json": {
@@ -66947,6 +67095,12 @@
       "sha256": "f806b4eeca8d5b5cea7b6ff0946a6878548a8d54fff2bee1f66ac6aced886c05",
       "size": 57
     },
+    "state/completed/eafa1170d12b530c.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591271042401713,
+      "sha256": "e7e0cad933d3b5de1dea6d541d6d5a4906e1a9f8df828deb91b157c7a65ca3d6",
+      "size": 57
+    },
     "state/completed/eb0f82a11bbab123.json": {
       "bundle": "bundle-000060",
       "mtime_ns": 1791078502176097008,
@@ -68121,6 +68275,12 @@
       "bundle": "bundle-000008",
       "mtime_ns": 1790951186070905162,
       "sha256": "0f80c5b5a09f2fcba87fa09da13950c4c63898e1ca9daffc5ae1b0f9dc93cbbc",
+      "size": 57
+    },
+    "state/completed/fc67ddc7f3b1b8be.json": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591251222004477,
+      "sha256": "88552aeba93c074fd55397013ffe5d5b32c1764210361714665da753e9572e08",
       "size": 57
     },
     "state/completed/fc9202b164b6dbff.json": {
@@ -70007,6 +70167,12 @@
       "sha256": "d5a662f0b1e20b7cb3d1eda63a937535461efe00961dfd372b526aa3dfa096e3",
       "size": 12959
     },
+    "tables/backend_metrics/part-000267.parquet": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591251238004798,
+      "sha256": "bad096d174e43b2d33f5689ffa243776bfbf1437dfd44719851d1ca1982f9351",
+      "size": 12413
+    },
     "tables/circuit_metrics/part-000000.parquet": {
       "bundle": "bundle-000001",
       "mtime_ns": 1790943873832248973,
@@ -71608,6 +71774,12 @@
       "mtime_ns": 1791590049081675249,
       "sha256": "c95b4791e79a530558c97510bc912d91f649f7420bc92af79c20cc7cbdd063b8",
       "size": 13918
+    },
+    "tables/circuit_metrics/part-000267.parquet": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591251230004638,
+      "sha256": "9abb10c737c92be2a887793580970211e3ee56b3d9a90ac6cdde4d92e91edc0b",
+      "size": 24088
     },
     "tables/counts_long/part-000000.parquet": {
       "bundle": "bundle-000001",
@@ -73211,6 +73383,12 @@
       "sha256": "ca09f5de6ec855ae13672099282b0509340df99c33e97c5bb76c2ef013312c68",
       "size": 183367
     },
+    "tables/counts_long/part-000267.parquet": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591251278005600,
+      "sha256": "f2d8b72f4b2f51695165bfcc1bac8c87c6e17ed0efe9157e5fb6eee51e640f66",
+      "size": 35395
+    },
     "tables/runs/part-000000.parquet": {
       "bundle": "bundle-000001",
       "mtime_ns": 1790943873824248819,
@@ -74813,6 +74991,12 @@
       "sha256": "4396ed5fae44bd278e2e8521541b1c189742a51f63ddd4dbab663f6c9bdd25c2",
       "size": 15558
     },
+    "tables/runs/part-000267.parquet": {
+      "bundle": "bundle-000250",
+      "mtime_ns": 1791591251226004557,
+      "sha256": "a169f6dae49710ce7a2c2b4c7573ebcbd231551d899673fd6e556a21883cffff",
+      "size": 15409
+    },
     "task_preview.json": {
       "bundle": "bundle-000001",
       "mtime_ns": 1790943847527741559,
@@ -74821,6 +75005,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-09T23:59:57.481260+00:00",
+  "updated_at_utc": "2026-10-10T00:15:01.136350+00:00",
   "version": 1
 }
