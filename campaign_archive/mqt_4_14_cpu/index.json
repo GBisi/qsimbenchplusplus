@@ -6351,6 +6351,22 @@
       ],
       "sequence": 397,
       "uncompressed_bytes": 1913310
+    },
+    {
+      "archive_sha256": "356f17769eedc65a457412688196fd2ddf4ab05c5dd629b0f5f0c029ed5763f7",
+      "compressed_bytes": 3140,
+      "created_at_utc": "2026-10-20T00:01:31.576923+00:00",
+      "file_count": 2,
+      "id": "bundle-000398",
+      "parts": [
+        {
+          "path": "bundles/bundle-000398.tar.xz.part-0000",
+          "sha256": "356f17769eedc65a457412688196fd2ddf4ab05c5dd629b0f5f0c029ed5763f7",
+          "size": 3140
+        }
+      ],
+      "sequence": 398,
+      "uncompressed_bytes": 27586
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -20696,6 +20712,12 @@
       "mtime_ns": 1792452540395380875,
       "sha256": "d5adfe47fa9d3b7fe3dd5c172e930dd75c61faaa4f70d14dfb9486423445a80d",
       "size": 1149
+    },
+    "artifacts/runs/algorithm=bv/backend_name=FakeMarrakesh/circuit_size=14/seed=3/run_id=b0953dde93a9f3f1/result.json": {
+      "bundle": "bundle-000398",
+      "mtime_ns": 1792453735232927329,
+      "sha256": "1d1d900f3f249447397e0e4ab71c8c7ed1d2b5fb969f7cc49a6e148c8c948906",
+      "size": 27529
     },
     "artifacts/runs/algorithm=bv/backend_name=FakeMarrakesh/circuit_size=14/seed=4/run_id=d1f4ac5ccb831056/circuit_original.qasm": {
       "bundle": "bundle-000213",
@@ -93987,6 +94009,12 @@
       "sha256": "4355b180e6400cfc35e1d8427bf78e81e1986a8cd5f2e9f7bd67775964860333",
       "size": 57
     },
+    "state/completed/b0953dde93a9f3f1.json": {
+      "bundle": "bundle-000398",
+      "mtime_ns": 1792453735300928584,
+      "sha256": "16c143a6db565afe256a7e2bb8694c4ccf6a558ef3ffdf5285ef95f05d551073",
+      "size": 57
+    },
     "state/completed/b09e5284c855793a.json": {
       "bundle": "bundle-000204",
       "mtime_ns": 1791452930928287963,
@@ -110861,6 +110889,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-19T23:31:23.613363+00:00",
+  "updated_at_utc": "2026-10-20T00:01:31.576948+00:00",
   "version": 1
 }
