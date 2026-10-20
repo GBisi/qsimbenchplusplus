@@ -6367,6 +6367,22 @@
       ],
       "sequence": 398,
       "uncompressed_bytes": 27586
+    },
+    {
+      "archive_sha256": "c0696c18a21e6ab162f250b7c17a66d1c15ecce2a4fdbba8856adb201508d6cd",
+      "compressed_bytes": 61492,
+      "created_at_utc": "2026-10-20T14:04:21.852946+00:00",
+      "file_count": 2,
+      "id": "bundle-000399",
+      "parts": [
+        {
+          "path": "bundles/bundle-000399.tar.xz.part-0000",
+          "sha256": "c0696c18a21e6ab162f250b7c17a66d1c15ecce2a4fdbba8856adb201508d6cd",
+          "size": 61492
+        }
+      ],
+      "sequence": 399,
+      "uncompressed_bytes": 963867
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -44412,6 +44428,12 @@
       "mtime_ns": 1792428045340140238,
       "sha256": "f2d479831b816a0be8c0e7383d6f36cefda4de1bdb47a8eef3247801aa96fe35",
       "size": 40772
+    },
+    "artifacts/runs/algorithm=qft/backend_name=FakeKawasaki/circuit_size=14/seed=1/run_id=b3cc682c8301adcf/result.json": {
+      "bundle": "bundle-000399",
+      "mtime_ns": 1792504409844275563,
+      "sha256": "23cc884139c42fd0fc4aa1e063ce73ec2fccf4d83e51a7321a6afc052e7b6e17",
+      "size": 963810
     },
     "artifacts/runs/algorithm=qft/backend_name=FakeKawasaki/circuit_size=14/seed=2/run_id=b4b7c7aef39b697f/circuit_original.qasm": {
       "bundle": "bundle-000227",
@@ -94249,6 +94271,12 @@
       "sha256": "023a2fe8f623b66ed518a0c20a7634df3ae6afa0779e53b5d22ddbacc6af1505",
       "size": 57
     },
+    "state/completed/b3cc682c8301adcf.json": {
+      "bundle": "bundle-000399",
+      "mtime_ns": 1792504409912276877,
+      "sha256": "a384d09fa0d0bab7bcb78a429c6d0962f7c7cd73372c05ccc1795f32fc8f93a1",
+      "size": 57
+    },
     "state/completed/b3cdd5caf7b95fbc.json": {
       "bundle": "bundle-000004",
       "mtime_ns": 1790947480878459093,
@@ -110889,6 +110917,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-20T00:01:31.576948+00:00",
+  "updated_at_utc": "2026-10-20T14:04:21.852968+00:00",
   "version": 1
 }
