@@ -6383,6 +6383,22 @@
       ],
       "sequence": 399,
       "uncompressed_bytes": 963867
+    },
+    {
+      "archive_sha256": "b951e844b1560e5c51c31bb3a2a510bc99212fc6d04cb58936e1d2cce7113f42",
+      "compressed_bytes": 60988,
+      "created_at_utc": "2026-10-21T06:37:26.954480+00:00",
+      "file_count": 2,
+      "id": "bundle-000400",
+      "parts": [
+        {
+          "path": "bundles/bundle-000400.tar.xz.part-0000",
+          "sha256": "b951e844b1560e5c51c31bb3a2a510bc99212fc6d04cb58936e1d2cce7113f42",
+          "size": 60988
+        }
+      ],
+      "sequence": 400,
+      "uncompressed_bytes": 963876
     }
   ],
   "campaign_id": "mqt_4_14_cpu",
@@ -10816,6 +10832,12 @@
       "mtime_ns": 1792401023723706916,
       "sha256": "4f1517296c3137821cd19e741593f65d88375410652ee36a4133e334b3f88b2c",
       "size": 43392
+    },
+    "artifacts/runs/algorithm=ae/backend_name=FakeKyoto/circuit_size=14/seed=2/run_id=d391e669c77c2589/result.json": {
+      "bundle": "bundle-000400",
+      "mtime_ns": 1792564305951973197,
+      "sha256": "2b2351a265c99a2baec146d42ee454a254a7105221124ae9fc6d137d690b966e",
+      "size": 963819
     },
     "artifacts/runs/algorithm=ae/backend_name=FakeKyoto/circuit_size=14/seed=3/run_id=316d7781ab2e8556/circuit_original.qpy": {
       "bundle": "bundle-000220",
@@ -97217,6 +97239,12 @@
       "sha256": "2efb5d0e6c5830b1e480b2a248e3802c9681ca581a2f37b538e7f194ccb3ff1d",
       "size": 57
     },
+    "state/completed/d391e669c77c2589.json": {
+      "bundle": "bundle-000400",
+      "mtime_ns": 1792564306007974245,
+      "sha256": "514a3e5361d9854eef3ee63478249b1bd5ed6536626f522065ac9e8c81c96433",
+      "size": 57
+    },
     "state/completed/d3a1fa170a0c0a79.json": {
       "bundle": "bundle-000193",
       "mtime_ns": 1791439112009924278,
@@ -110917,6 +110945,6 @@
     }
   },
   "source_sha": "15ef9dd21fa1924d4691f2023a694af3e90a1116",
-  "updated_at_utc": "2026-10-20T14:04:21.852968+00:00",
+  "updated_at_utc": "2026-10-21T06:37:26.954509+00:00",
   "version": 1
 }
